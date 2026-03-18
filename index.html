@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA 2D - Blitz Edition</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="menu">
+    <h1>NBA 80 SECONDS</h1>
+    <p>EQUIPAMENTO:</p>
+    <div class="options">
+        <button class="btn selected" onclick="cfg('k','#2563eb',this)">AZUL</button>
+        <button class="btn" onclick="cfg('k','#eab308',this)">AMARELO</button>
+        <button class="btn" onclick="cfg('k','#16a34a',this)">VERDE</button>
+    </div>
+    <p>AMBIENTE:</p>
+    <div class="options">
+        <button class="btn selected" onclick="cfg('f', 'floor-classic', this)">ARENA</button>
+        <button class="btn" onclick="cfg('f', 'floor-street', this)">RUA</button>
+    </div>
+    <button onclick="start()">INICIAR</button>
+</div>
+
+<div id="game-container">
+    <div id="field">
+        <div id="final-screen">
+            <h1 id="result-text">FIM DE JOGO</h1>
+            <button onclick="location.reload()">JOGAR NOVAMENTE</button>
+        </div>
+        <div class="line centerLine"></div>
+        <div class="centerCircle"></div>
+
+        <div id="struct-left" class="basket-structure">
+            <div class="backboard"></div>
+            <div style="width:15px;height:4px;background:#64748b;"></div>
+            <div class="hoop"></div>
+        </div>
+        <div id="struct-right" class="basket-structure">
+            <div class="hoop"></div>
+            <div style="width:15px;height:4px;background:#64748b;"></div>
+            <div class="backboard"></div>
+        </div>
+        
+        <!-- Jogadores -->
+        <div id="player1" class="char"></div>
+        <div id="player2" class="char"></div>
+        <div id="player3" class="char"></div>
+        <!-- Inimigos -->
+        <div id="enemy1" class="char enemy"></div>
+        <div id="enemy2" class="char enemy"></div>
+        <div id="enemy3" class="char enemy"></div>
+        <!-- Bola -->
+        <div id="ball"></div>
+    </div>
+
+    <div id="ui">
+        <div>VOCÊ: <span id="sP">0</span></div>
+        <div id="timer">01:20</div>
+        <div>CPU: <span id="sE">0</span></div>
+    </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
